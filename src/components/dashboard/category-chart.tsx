@@ -1,12 +1,22 @@
 "use client";
 
 import React from "react";
-import { Bar, BarChart, ResponsiveContainer, XAxis, YAxis, Tooltip } from "recharts";
+import { Bar, BarChart, Cell, Tooltip, XAxis, YAxis } from "recharts";
 
 import type { Transaction } from "@/lib/types";
-import { categories, categoryMap } from "@/lib/categories";
+import { categories } from "@/lib/categories";
 import { formatCurrency } from "@/lib/utils";
-import { ChartTooltipContent } from "@/components/ui/chart";
+import {
+  ChartContainer,
+  ChartTooltipContent,
+  type ChartConfig,
+} from "@/components/ui/chart";
+
+const chartConfig = {
+  total: {
+    label: "Total",
+  },
+} satisfies ChartConfig;
 
 export function CategoryChart({ transactions }: { transactions: Transaction[] }) {
   const data = React.useMemo(() => {
@@ -28,14 +38,22 @@ export function CategoryChart({ transactions }: { transactions: Transaction[] })
   }, [transactions]);
 
   return (
-    <ResponsiveContainer width="100%" height={350}>
-      <BarChart data={data}>
+    <ChartContainer config={chartConfig} className="h-[350px] w-full">
+      <BarChart
+        accessibilityLayer
+        data={data}
+        margin={{
+          bottom: 40,
+        }}
+      >
         <XAxis
           dataKey="name"
           stroke="hsl(var(--muted-foreground))"
           fontSize={12}
           tickLine={false}
           axisLine={false}
+          interval={0}
+          tick={{ angle: -45, textAnchor: "end" }}
         />
         <YAxis
           stroke="hsl(var(--muted-foreground))"
@@ -45,11 +63,15 @@ export function CategoryChart({ transactions }: { transactions: Transaction[] })
           tickFormatter={(value) => formatCurrency(value as number)}
         />
         <Tooltip
-            cursor={{ fill: 'hsl(var(--muted))' }}
-            content={<ChartTooltipContent />}
+          cursor={{ fill: "hsl(var(--muted))" }}
+          content={<ChartTooltipContent indicator="dot" />}
         />
-        <Bar dataKey="total" radius={[4, 4, 0, 0]} />
+        <Bar dataKey="total" radius={[4, 4, 0, 0]}>
+          {data.map((entry, index) => (
+            <Cell key={`cell-${index}`} fill={entry.fill} />
+          ))}
+        </Bar>
       </BarChart>
-    </ResponsiveContainer>
+    </ChartContainer>
   );
 }
