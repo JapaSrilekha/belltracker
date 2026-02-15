@@ -2,7 +2,7 @@
 
 import { revalidatePath } from "next/cache";
 import { z } from "zod";
-import { addTransaction, deleteTransaction, editTransaction } from "./lib/data";
+import { addTransaction, deleteTransaction, editTransaction } from "@/lib/data";
 
 const transactionSchema = z.object({
   title: z.string().min(1, "Title is required"),
