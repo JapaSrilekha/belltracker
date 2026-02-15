@@ -2,10 +2,6 @@
 
 import * as React from "react";
 import {
-  CaretSortIcon,
-  ChevronDownIcon,
-} from "@radix-ui/react-icons";
-import {
   ColumnDef,
   ColumnFiltersState,
   SortingState,
@@ -38,7 +34,12 @@ import type { Transaction } from "@/lib/types";
 import { formatCurrency } from "@/lib/utils";
 import { format } from "date-fns";
 import { Badge } from "@/components/ui/badge";
-import { MoreHorizontal, PlusCircle } from "lucide-react";
+import {
+  MoreHorizontal,
+  PlusCircle,
+  ArrowUpDown,
+  ChevronDown,
+} from "lucide-react";
 import {
   DropdownMenuLabel,
   DropdownMenuItem,
@@ -117,7 +118,7 @@ export function TransactionTable({ data }: { data: Transaction[] }) {
             onClick={() => column.toggleSorting(column.getIsSorted() === "asc")}
           >
             Date
-            <CaretSortIcon className="ml-2 h-4 w-4" />
+            <ArrowUpDown className="ml-2 h-4 w-4" />
           </Button>
         );
       },
@@ -241,7 +242,7 @@ export function TransactionTable({ data }: { data: Transaction[] }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" className="ml-auto">
-                Categories <ChevronDownIcon className="ml-2 h-4 w-4" />
+                Categories <ChevronDown className="ml-2 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent align="end">
