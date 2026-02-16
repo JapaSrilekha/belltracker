@@ -39,7 +39,7 @@ const prompt = ai.definePrompt({
   name: 'spendingHabitAnalysisPrompt',
   input: { schema: SpendingHabitAnalysisInputSchema },
   output: { schema: SpendingHabitAnalysisOutputSchema },
-  prompt: `You are a helpful and experienced financial analyst. Your task is to analyze a user's recent spending habits against their stated financial goals.\n\nRecent Transactions:\n{{{JSON.stringify transactions}}}\n\nUser's Financial Goals:\n{{{financialGoals}}}\n\nBased on the provided transactions and financial goals, provide the following:\n1.  An analysis summary of the user's spending habits in relation to their financial goals.\n2.  A boolean value indicating whether the user is generally on track with their goals.\n3.  A list of actionable recommendations to help the user improve their spending habits or stay on track.\n\nEnsure your response is clear, concise, and directly addresses how the spending aligns with or deviates from the goals.`,
+  prompt: `You are a helpful and experienced financial analyst. Your task is to analyze a user's recent spending habits against their stated financial goals.\n\nRecent Transactions:\n{{{transactions}}}\n\nUser's Financial Goals:\n{{{financialGoals}}}\n\nBased on the provided transactions and financial goals, provide the following:\n1.  An analysis summary of the user's spending habits in relation to their financial goals.\n2.  A boolean value indicating whether the user is generally on track with their goals.\n3.  A list of actionable recommendations to help the user improve their spending habits or stay on track.\n\nEnsure your response is clear, concise, and directly addresses how the spending aligns with or deviates from the goals.`,
 });
 
 const spendingHabitAnalysisFlow = ai.defineFlow(
